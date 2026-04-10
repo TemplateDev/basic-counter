@@ -1,0 +1,218 @@
+/* Root Styles */
+:root {
+    --background: #ffffff;
+    --foreground: #000000;
+    --accent: #05ca6e;
+
+    --spacing: 2;
+
+    font-family: "Inter", system-ui;
+    font-weight: 400;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #000000;
+        --foreground: #ffffff;
+        --accent: #15e882;
+    }
+}
+
+/* Default App Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+#app {
+    position: relative;
+    height: 100dvh;
+    background-color: var(--background);
+}
+
+/* Counter Style */
+#count {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: clamp(4rem, 20vw, 24rem);
+    font-weight: 500;
+    user-select: none;
+    color: var(--accent);
+    text-shadow: color-mix(in srgb, var(--foreground) 10%, transparent) 8px 8px 0;
+}
+
+/* Button Styles */
+.btn {
+    cursor: pointer;
+    transition: all;
+    transition-duration: 100ms;
+}
+
+.btn:hover {
+    scale: 105%;
+}
+
+.btn:active {
+    scale: 95%;
+}
+
+/* Counter Buttons */
+.btn-counter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: calc(8px * var(--spacing));
+    background-color: var(--background);
+    color: var(--accent);
+    border: 2px solid var(--foreground);
+    border-radius: 100%;
+    outline: 0 solid color-mix(in srgb, var(--foreground) 20%, transparent);
+    box-shadow: color-mix(in srgb, var(--foreground) 10%, transparent) 0 4px 0;
+}
+
+.btn-counter:focus {
+    border: 2px solid var(--accent);
+    outline: 8px solid color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.btn-counter:active {
+    border: 2px solid var(--foreground);
+    background: color-mix(in srgb, var(--foreground) 10%, var(--background));
+}
+
+.btn-counter svg {
+    width: calc(18px * var(--spacing));
+    height: calc(18px * var(--spacing));
+    user-select: none;
+}
+
+.btn-counter-increment {
+    position: absolute;
+    right: calc(16px * var(--spacing));
+    top: 50%;
+    transform: translateY(-50%);
+    tab-index: 1;
+}
+
+@media (max-width: 500px) {
+    .btn-counter-increment {
+        top: initial;
+        bottom: calc(16px * var(--spacing));
+        transform: none;
+    }
+}
+
+.btn-counter-decrement {
+    position: absolute;
+    left: calc(16px * var(--spacing));
+    top: 50%;
+    transform: translateY(-50%);
+    tab-index: 2;
+}
+
+@media (max-width: 500px) {
+    .btn-counter-decrement {
+        top: initial;
+        bottom: calc(16px * var(--spacing));
+        transform: none;
+    }
+}
+
+/* Tool Button */
+.btn-tool {
+    position: absolute;
+    left: 50%;
+    top: calc(16px * var(--spacing));
+    background-color: transparent;
+    color: var(--foreground);
+    border: none;
+    transform: translateX(-50%);
+}
+
+.btn-tool:focus {
+    outline: none;
+    color: var(--accent);
+}
+
+.btn-tool svg {
+    width: calc(24px * var(--spacing));
+    height: calc(24px * var(--spacing));
+    user-select: none;
+}
+
+/* Dialog Container */
+.dialog {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: calc(8px * var(--spacing));
+    background-color: transparent;
+    border: none;
+}
+
+@keyframes dialog-in {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+.dialog::backdrop {
+    background-color: color-mix(in srgb, var(--background), transparent);
+    backdrop-filter: blur(16px);
+}
+
+.dialog-reset:open {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    animation: dialog-in 300ms;
+}
+
+.dialog-reset h1 {
+    text-align: center;
+    color: var(--foreground);
+    font-size: 64px;
+    font-weight: 400;
+}
+
+.dialog-btn {
+    background: var(--background);
+    outline: 0 solid transparent;
+    border: none;
+    border-radius: 16px;
+    width: 100%;
+    padding: calc(8px * var(--spacing)) 0;
+    color: color-mix(in srgb, var(--foreground), transparent);
+    font-size: 32px;
+}
+
+.dialog-btn:hover {
+    outline: 2px solid var(--foreground);
+    color: var(--foreground);
+}
+
+.dialog-btn:focus {
+    outline: 2px solid var(--foreground);
+    color: var(--foreground);
+}
+
+.dialog-btn.accent {
+    color: var(--accent);
+    outline: 2px solid var(--accent);
+}
+.dialog-btn.accent:hover,
+.dialog-btn.accent:focus {
+    background-color: var(--accent);
+    color: var(--background);
+    outline: 2px solid var(--accent);
+}

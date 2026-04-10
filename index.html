@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	  <link rel="preconnect" href="https://fonts.googleapis.com">
+	  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <title>Basic Counter</title>
+  </head>
+  <body>
+    <div id="app">
+		<span id="count">#</span>
+		<button id="count-increment" class="btn btn-counter btn-counter-increment">
+			<i data-lucide="Plus"></i>
+		</button>
+		<button id="count-decrement" class="btn btn-counter btn-counter-decrement">
+			<i data-lucide="Minus"></i>
+		</button>
+		<button id="count-reset" class="btn btn-tool">
+			<i data-lucide="Rotate-Cw"></i>
+		</button>
+	</div>
+	<dialog id="dialog-reset" class="dialog dialog-reset">
+		<h1>Reset Counter?</h1>
+		<button id="dialog-option-reset" class="btn dialog-btn accent">Reset</button>
+		<button id="dialog-option-cancel" class="btn dialog-btn">Cancel</button>
+	</dialog>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
